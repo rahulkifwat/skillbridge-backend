@@ -14,7 +14,7 @@ function clientIp(req) {
 }
 
 const submit = asyncHandler(async (req, res) => {
-  const { name, email, organization, inquiryType, subject, message, locale } = req.body;
+  const { name, email, organization, inquiryType, subject, message, locale, contactRole, groupSize } = req.body;
   const normalizedEmail = email.trim().toLowerCase();
   const ipAddress = clientIp(req);
 
@@ -29,6 +29,8 @@ const submit = asyncHandler(async (req, res) => {
     email: normalizedEmail,
     organization: organization ? organization.trim() : null,
     inquiryType: inquiryType || "other",
+    contactRole: contactRole ? contactRole.trim() : null,
+    groupSize: groupSize ? Number(groupSize) : null,
     subject: subject.trim(),
     message: message.trim(),
     locale: locale || "en",
