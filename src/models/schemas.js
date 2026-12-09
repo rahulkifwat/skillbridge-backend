@@ -105,7 +105,11 @@ const contactMessageSchema = new Schema(
     organization: { type: String, default: null, trim: true, maxlength: 160 },
     inquiryType: { type: String, enum: INQUIRY_TYPES, default: "other" },
     subject: { type: String, required: true, trim: true, maxlength: 190 },
-    message: { type: String, required: true, maxlength: 5000 },
+    // Optional: partner inquiries have no free-text message (the contact route still requires one).
+    message: { type: String, default: null, maxlength: 5000 },
+    // Partner inquiries only (inquiryType "partner").
+    contactRole: { type: String, default: null, trim: true, maxlength: 120 },
+    groupSize: { type: Number, default: null, min: 1, max: 100000 },
     locale: { type: String, default: "en", maxlength: 10 },
     status: { type: String, enum: CONTACT_STATUSES, default: "new" },
     ipAddress: { type: String, default: null, maxlength: 45 },

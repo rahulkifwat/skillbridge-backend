@@ -13,16 +13,20 @@ function clientIp(req) {
   return req.ip || null;
 }
 
+async function enforceRateLimit(email, ipAddress) {
+  const since = new Date(Date.now() - RATE_LIMIT_WINDOW_MS);
+  const recent = await contactModel.countRecent({ email, ipAddress, since });
+  if (recent >= RATE_LIMIT_MAX) {
+    throw new ApiError(429, "Too many messages sent recently. Please try again later.");
+  }
+}
+
 const submit = asyncHandler(async (req, res) => {
   const { name, email, organization, inquiryType, subject, message, locale } = req.body;
   const normalizedEmail = email.trim().toLowerCase();
   const ipAddress = clientIp(req);
 
-  const since = new Date(Date.now() - RATE_LIMIT_WINDOW_MS);
-  const recent = await contactModel.countRecent({ email: normalizedEmail, ipAddress, since });
-  if (recent >= RATE_LIMIT_MAX) {
-    throw new ApiError(429, "Too many messages sent recently. Please try again later.");
-  }
+  await enforceRateLimit(normalizedEmail, ipAddress);
 
   const created = await contactModel.create({
     name: name.trim(),
@@ -43,6 +47,34 @@ const submit = asyncHandler(async (req, res) => {
   });
 });
 
+// Partnership form (PDF page 12). Stored in the same inbox as contact messages, as inquiryType "partner".
+const submitPartner = asyncHandler(async (req, res) => {
+  const { institution, contactName, contactRole, institutionalEmail, groupSize, locale } = req.body;
+  const normalizedEmail = institutionalEmail.trim().toLowerCase();
+  const ipAddress = clientIp(req);
+
+  await enforceRateLimit(normalizedEmail, ipAddress);
+
+  const created = await contactModel.create({
+    name: contactName.trim(),
+    email: normalizedEmail,
+    organization: institution.trim(),
+    inquiryType: "partner",
+    subject: "Partnership inquiry",
+    contactRole: contactRole.trim(),
+    groupSize: Number(groupSize),
+    locale: locale || "en",
+    ipAddress,
+    userAgent: (req.headers["user-agent"] || "").slice(0, 255) || null,
+  });
+
+  res.status(201).json({
+    success: true,
+    message: "Thank you — your partnership request has been received.",
+    data: { id: created.id },
+  });
+});
+
 // Admin-only inbox for the messages the public form collects.
 const list = asyncHandler(async (req, res) => {
   const { status, limit, offset } = req.query;
@@ -55,4 +87,4 @@ const list = asyncHandler(async (req, res) => {
   res.json({ success: true, data: rows.map(contactModel.toPublic) });
 });
 
-module.exports = { submit, list };
+module.exports = { submit, submitPartner, list };

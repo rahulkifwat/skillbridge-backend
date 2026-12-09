@@ -2,6 +2,7 @@ const express = require("express");
 const authRoutes = require("./authRoutes");
 const dashboardRoutes = require("./dashboardRoutes");
 const contactRoutes = require("./contactRoutes");
+const partnerRoutes = require("./partnerRoutes");
 const spanishAssessmentRoutes = require("./spanishAssessmentRoutes");
 const simulationMasterRoutes = require("./simulationMasterRoutes");
 const blueprintRoutes = require("./blueprintRoutes");
@@ -15,6 +16,7 @@ router.get("/health", (_req, res) => {
 router.use("/auth", authRoutes);
 router.use("/dashboard", dashboardRoutes);
 router.use("/contact", contactRoutes);
+router.use("/partners", partnerRoutes);
 router.use("/spanish", spanishAssessmentRoutes);
 router.use("/v1", simulationMasterRoutes);
 router.use("/blueprint", blueprintRoutes);
