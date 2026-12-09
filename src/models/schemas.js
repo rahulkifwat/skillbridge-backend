@@ -24,10 +24,6 @@ const INQUIRY_TYPES = [
   "school",
   "government",
   "partner",
-  "enrollment",
-  "placement_assessment",
-  "payments",
-  "account_access",
   "other",
 ];
 
@@ -108,8 +104,6 @@ const contactMessageSchema = new Schema(
     email: { type: String, required: true, trim: true, lowercase: true, maxlength: 190 },
     organization: { type: String, default: null, trim: true, maxlength: 160 },
     inquiryType: { type: String, enum: INQUIRY_TYPES, default: "other" },
-    contactRole: { type: String, default: null, trim: true, maxlength: 120 },
-    groupSize: { type: Number, default: null, min: 1 },
     subject: { type: String, required: true, trim: true, maxlength: 190 },
     message: { type: String, required: true, maxlength: 5000 },
     locale: { type: String, default: "en", maxlength: 10 },
