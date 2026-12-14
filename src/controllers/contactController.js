@@ -22,7 +22,7 @@ async function enforceRateLimit(email, ipAddress) {
 }
 
 const submit = asyncHandler(async (req, res) => {
-  const { name, email, organization, inquiryType, subject, message, locale } = req.body;
+  const { name, email, organization, inquiryType, subject, message, locale, phone } = req.body;
   const normalizedEmail = email.trim().toLowerCase();
   const ipAddress = clientIp(req);
 
@@ -35,6 +35,7 @@ const submit = asyncHandler(async (req, res) => {
     inquiryType: inquiryType || "other",
     subject: subject.trim(),
     message: message.trim(),
+    phone: phone ? phone.trim() : null,
     locale: locale || "en",
     ipAddress,
     userAgent: (req.headers["user-agent"] || "").slice(0, 255) || null,
@@ -49,7 +50,7 @@ const submit = asyncHandler(async (req, res) => {
 
 // Partnership form (PDF page 12). Stored in the same inbox as contact messages, as inquiryType "partner".
 const submitPartner = asyncHandler(async (req, res) => {
-  const { institution, contactName, contactRole, institutionalEmail, groupSize, locale } = req.body;
+  const { institution, contactName, contactRole, institutionalEmail, groupSize, phone, city, locale } = req.body;
   const normalizedEmail = institutionalEmail.trim().toLowerCase();
   const ipAddress = clientIp(req);
 
@@ -63,6 +64,8 @@ const submitPartner = asyncHandler(async (req, res) => {
     subject: "Partnership inquiry",
     contactRole: contactRole.trim(),
     groupSize: Number(groupSize),
+    phone: phone ? phone.trim() : null,
+    city: city ? city.trim() : null,
     locale: locale || "en",
     ipAddress,
     userAgent: (req.headers["user-agent"] || "").slice(0, 255) || null,

@@ -14,6 +14,8 @@ router.post(
     body("contactRole").trim().isLength({ min: 2, max: 120 }).withMessage("Enter the contact role."),
     body("institutionalEmail").trim().isEmail().withMessage("Enter a valid institutional email address."),
     body("groupSize").isInt({ min: 1, max: 100000 }).withMessage("Enter the estimated group size."),
+    body("phone").optional({ values: "falsy" }).trim().isLength({ max: 30 }).withMessage("Enter a shorter phone number."),
+    body("city").optional({ values: "falsy" }).trim().isLength({ max: 120 }).withMessage("Enter a shorter city name."),
     body("locale").optional({ values: "falsy" }).trim().isLength({ max: 10 }),
   ],
   validate,

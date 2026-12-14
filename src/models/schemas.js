@@ -110,6 +110,9 @@ const contactMessageSchema = new Schema(
     // Partner inquiries only (inquiryType "partner").
     contactRole: { type: String, default: null, trim: true, maxlength: 120 },
     groupSize: { type: Number, default: null, min: 1, max: 100000 },
+    // Optional WhatsApp or phone number (contact and partner forms) and city or municipality (partner form).
+    phone: { type: String, default: null, trim: true, maxlength: 30 },
+    city: { type: String, default: null, trim: true, maxlength: 120 },
     locale: { type: String, default: "en", maxlength: 10 },
     status: { type: String, enum: CONTACT_STATUSES, default: "new" },
     ipAddress: { type: String, default: null, maxlength: 45 },

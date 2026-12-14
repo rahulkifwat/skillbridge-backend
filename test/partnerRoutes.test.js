@@ -49,6 +49,8 @@ const validPartner = {
   contactRole: "Rectora",
   institutionalEmail: "ana@school.edu",
   groupSize: 40,
+  phone: "+57 300 000 0000",
+  city: "Bogotá",
 };
 
 test("partner model stores role and group size and does not need a message", () => {
@@ -92,6 +94,8 @@ test(
     assert.equal(captured.email, "ana@school.edu");
     assert.equal(captured.contactRole, "Rectora");
     assert.equal(captured.groupSize, 40);
+    assert.equal(captured.phone, "+57 300 000 0000");
+    assert.equal(captured.city, "Bogotá");
     assert.equal(captured.subject, "Partnership inquiry");
   })
 );

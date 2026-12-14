@@ -18,6 +18,7 @@ router.post(
     body("subject").trim().isLength({ min: 2, max: 190 }).withMessage("Enter a subject."),
     body("message").trim().isLength({ min: 10, max: 5000 }).withMessage("Enter your message."),
     body("locale").optional({ values: "falsy" }).trim().isLength({ max: 10 }),
+    body("phone").optional({ values: "falsy" }).trim().isLength({ max: 30 }).withMessage("Enter a shorter phone number."),
   ],
   validate,
   contactController.submit
