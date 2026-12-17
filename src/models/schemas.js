@@ -15,6 +15,8 @@ const USER_ROLES = [
   "administrator",
   "partner",
   "super_admin",
+  // Placement evaluators review submissions. Never self-registered; granted by an administrator.
+  "evaluator",
 ];
 
 const INQUIRY_TYPES = [

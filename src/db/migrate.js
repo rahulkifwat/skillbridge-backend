@@ -8,8 +8,9 @@
  */
 const { connectDatabase, disconnectDatabase, databaseName } = require("../config/db");
 const { User, Notification, ActivityEvent, AssessmentResult, ContactMessage } = require("../models/schemas");
+const { PlacementSubmission, PlacementAudio } = require("../models/placementSubmissionStore");
 
-const MODELS = [User, Notification, ActivityEvent, AssessmentResult, ContactMessage];
+const MODELS = [User, Notification, ActivityEvent, AssessmentResult, ContactMessage, PlacementSubmission, PlacementAudio];
 
 async function migrate() {
   await connectDatabase();

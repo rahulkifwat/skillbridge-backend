@@ -1,4 +1,5 @@
 require("dotenv").config();
+const path = require("path");
 
 function required(name, fallback) {
   const value = process.env[name] ?? fallback;
@@ -53,6 +54,19 @@ const env = {
     anthropicKey: process.env.ANTHROPIC_API_KEY || "",
     anthropicModel: process.env.ANTHROPIC_MODEL || "claude-3-5-haiku-latest",
     monthlyBudgetUsd: Number(process.env.AI_MONTHLY_BUDGET_USD || 75),
+  },
+  // Placement speaking recordings. Local disk only for now; the storage provider is chosen here so a
+  // future object-storage provider can be added without touching the exam or the evaluator API.
+  placement: {
+    storage: process.env.PLACEMENT_STORAGE || "local",
+    // Absolute or relative to the backend folder. Never inside a publicly served directory.
+    uploadDir:
+      process.env.PLACEMENT_UPLOAD_DIR || path.resolve(__dirname, "../../uploads/placement/speaking"),
+    maxAudioBytes: Number(process.env.PLACEMENT_AUDIO_MAX_BYTES || 15 * 1024 * 1024),
+    // Refuse new recordings when less than this much free space remains on the upload disk.
+    minFreeBytes: Number(process.env.PLACEMENT_MIN_FREE_BYTES || 500 * 1024 * 1024),
+    // Automated tests only. Never set this in production.
+    rateLimitDisabled: process.env.PLACEMENT_RATE_LIMIT_DISABLED === "true",
   },
   videoProduction: {
     heygenKey: process.env.HEYGEN_API_KEY || "",

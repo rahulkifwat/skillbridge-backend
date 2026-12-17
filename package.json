@@ -22,9 +22,11 @@
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
+    "express-rate-limit": "^7.5.1",
     "express-validator": "^7.3.2",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.9.3",
+    "pdfkit": "^0.21.0",
     "stripe": "^22.6.1"
   },
   "devDependencies": {

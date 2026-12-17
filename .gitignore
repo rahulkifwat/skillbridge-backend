@@ -2,3 +2,6 @@ node_modules/
 .env
 *.log
 .gstack/
+
+# Placement speaking recordings (learner audio). Never commit; back up separately.
+uploads/

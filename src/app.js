@@ -8,6 +8,10 @@ const spanishController = require("./controllers/spanishAssessmentController");
 
 const app = express();
 
+// The Next.js frontend proxies /api from the same host, so the real client address arrives in X-Forwarded-For
+// from a loopback peer. Trust only loopback proxies, so rate limits apply per visitor and cannot be spoofed remotely.
+app.set("trust proxy", "loopback");
+
 app.use(
   cors({
     origin: env.corsOrigins,

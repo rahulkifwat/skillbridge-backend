@@ -35,6 +35,22 @@ async function requireAuth(req, _res, next) {
   }
 }
 
+// Attaches req.user when a valid session is present, and continues anonymously otherwise.
+// Used by public forms that can be linked to an account (for example the placement intake).
+async function optionalAuth(req, _res, next) {
+  try {
+    const token = readToken(req);
+    if (token) {
+      const payload = jwt.verify(token, env.jwtSecret);
+      const user = await userModel.findById(payload.sub);
+      if (user && user.isActive) req.user = userModel.toPublic(user);
+    }
+  } catch {
+    // An invalid or expired token on a public route just means "not signed in".
+  }
+  next();
+}
+
 function requireRole(...roles) {
   return (req, _res, next) => {
     if (!req.user) return next(ApiError.unauthorized());
@@ -50,4 +66,4 @@ function requireDashboardRole(role) {
   return requireRole(role);
 }
 
-module.exports = { requireAuth, requireRole, requireDashboardRole };
+module.exports = { requireAuth, optionalAuth, requireRole, requireDashboardRole };

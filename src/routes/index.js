@@ -6,6 +6,7 @@ const partnerRoutes = require("./partnerRoutes");
 const spanishAssessmentRoutes = require("./spanishAssessmentRoutes");
 const simulationMasterRoutes = require("./simulationMasterRoutes");
 const blueprintRoutes = require("./blueprintRoutes");
+const placementRoutes = require("./placementRoutes");
 
 const router = express.Router();
 
@@ -20,5 +21,6 @@ router.use("/partners", partnerRoutes);
 router.use("/spanish", spanishAssessmentRoutes);
 router.use("/v1", simulationMasterRoutes);
 router.use("/blueprint", blueprintRoutes);
+router.use("/placement", placementRoutes);
 
 module.exports = router;
